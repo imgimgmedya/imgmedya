@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  /* Kurumsal (varsayılan) — koyu, modern, sinematik */
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --muted: #161616;
+  --muted-foreground: #a3a3a3;
+  --border: #1f1f1f;
+  --accent: #d4ff00; /* canlı vurgu rengi */
+  --accent-foreground: #0a0a0a;
+
+  /* Wedding alt markası — açık, romantik */
+  --wedding-background: #faf6f1;
+  --wedding-foreground: #2b2118;
+  --wedding-muted: #efe7dc;
+  --wedding-muted-foreground: #74604c;
+  --wedding-border: #e2d6c4;
+  --wedding-accent: #c2956b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-wedding-background: var(--wedding-background);
+  --color-wedding-foreground: var(--wedding-foreground);
+  --color-wedding-muted: var(--wedding-muted);
+  --color-wedding-muted-foreground: var(--wedding-muted-foreground);
+  --color-wedding-border: var(--wedding-border);
+  --color-wedding-accent: var(--wedding-accent);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Wedding alt sayfaları için body alternatif tema */
+body[data-theme="wedding"] {
+  background: var(--wedding-background);
+  color: var(--wedding-foreground);
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+/* Animasyon yardımcıları */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--foreground) 0%,
+    var(--accent) 50%,
+    var(--foreground) 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Reduce motion saygısı */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
