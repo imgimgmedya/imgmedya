@@ -1,17 +1,26 @@
 import Link from "next/link";
 import { FaInstagram, FaYoutube, FaLinkedin, FaBehance } from "react-icons/fa6";
 import { NAV_LINKS, SITE, SERVICES } from "@/lib/constants";
+import logo from "@/data/logo.png";
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-4 lg:px-10">
         <div className="lg:col-span-2 max-w-md">
-          <Link href="/" className="flex items-center gap-2 mb-6">
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-accent-foreground font-bold text-sm">
-              IMG
-            </span>
-            <span className="font-display text-xl font-semibold">{SITE.name}</span>
+          <Link
+            href="/"
+            aria-label={SITE.name}
+            className="mb-6 inline-flex items-center"
+          >
+            <img
+              src={logo.src}
+              width={logo.width}
+              height={logo.height}
+              alt={SITE.name}
+              style={{ filter: "brightness(0) invert(1)" }}
+              className="h-20 w-auto"
+            />
           </Link>
           <p className="text-sm leading-relaxed text-muted-foreground">
             {SITE.description}

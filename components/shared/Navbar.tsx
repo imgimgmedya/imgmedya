@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { HiMenu, HiX } from "react-icons/hi";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import logo from "@/data/logo.png";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -32,13 +33,19 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <Link href="/" className="flex items-center gap-2 group">
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-md bg-accent text-accent-foreground font-bold text-sm">
-            IMG
-          </span>
-          <span className="font-display text-lg font-semibold tracking-tight">
-            {SITE.name}
-          </span>
+        <Link
+          href="/"
+          aria-label={SITE.name}
+          className="group flex items-center"
+        >
+          <img
+            src={logo.src}
+            width={logo.width}
+            height={logo.height}
+            alt={SITE.name}
+            style={{ filter: "brightness(0) invert(1)" }}
+            className="h-14 w-auto lg:h-16"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">

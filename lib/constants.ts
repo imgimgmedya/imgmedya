@@ -26,6 +26,21 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   {
+    slug: "marka-stratejisi",
+    title: "Marka Stratejisi & Konsept Geliştirme",
+    short:
+      "Önce stratejiyi inşa ediyoruz, sonra kamera açılıyor.",
+    description:
+      "Marka konumlanması, hedef kitle haritası ve yaratıcı konsept. Kamera açılmadan önce kurulan, kampanya boyunca tutarlılığı ayakta tutan stratejik temel. Sinematik anlatım ancak güçlü bir mimari üzerinde anlam kazanır — biz o mimariyi kuruyoruz.",
+    highlights: [
+      "Marka analizi ve rakip taraması",
+      "Hedef kitle, ton ve değer önermesi",
+      "Yaratıcı konsept ve kampanya çatısı",
+      "Mesaj mimarisi ve key visual yönü",
+      "Kanal stratejisi: TV · dijital · sosyal",
+    ],
+  },
+  {
     slug: "reklam-cekimi",
     title: "Reklam Çekimi",
     short: "Markanızı satışa dönüştüren sinematik reklam filmleri.",

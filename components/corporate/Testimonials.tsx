@@ -44,9 +44,9 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="rounded-3xl border border-border bg-muted/30 p-8"
+              className="rounded-3xl border border-border bg-muted/30 p-8 transition-colors hover:border-brand/40"
             >
-              <div className="font-display text-5xl leading-none text-accent">"</div>
+              <div className="font-display text-5xl leading-none text-brand-light">&ldquo;</div>
               <blockquote className="mt-4 text-base leading-relaxed text-foreground">
                 {q.quote}
               </blockquote>
